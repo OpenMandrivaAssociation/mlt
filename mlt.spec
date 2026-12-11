@@ -9,13 +9,12 @@
 
 Summary:	Media Lovin' Toolkit nonlinear video editing library
 Name:		mlt
-Version:	7.40.0
-Release:	13
+Version:	7.42.0
+Release:	1
 License:	LGPLv2+
 Group:		Video
 Url:		https://mltframework.org/
 Source0:	https://github.com/mltframework/mlt/releases/download/v%{version}/mlt-%{version}.tar.gz
-Patch0:	mlt-7.40.0-ffmpeg9.patch
 BuildRequires:	clang-tools
 BuildRequires:	imagemagick
 BuildRequires:	ffmpeg
@@ -46,6 +45,7 @@ BuildRequires:	pkgconfig(jack)
 BuildRequires:	pkgconfig(libdv)
 BuildRequires:	pkgconfig(libquicktime)
 BuildRequires:	pkgconfig(libebur128)
+BuildRequires:	pkgconfig(libplacebo)
 BuildRequires:	pkgconfig(libpulse)
 BuildRequires:	pkgconfig(libxml-2.0)
 BuildRequires:	pkgconfig(lilv-0)
@@ -131,8 +131,10 @@ API.
 %{_libdir}/mlt-%{major}/libmltxml.so
 %{_libdir}/mlt-%{major}/libmltrnnoise.so
 %{_libdir}/mlt-%{major}/libmltopenfx.so
+%{_libdir}/mlt-%{major}/libmltplacebo.so
 %{_datadir}/mlt-%{major}/rnnoise
 %{_datadir}/mlt-%{major}/openfx
+%{_datadir}/mlt-%{major}/placebo
 %{_mandir}/man1/melt-%{major}.1*
 
 #----------------------------------------------------------------------------
@@ -323,6 +325,7 @@ export CXX=g++
 	-DGPL:BOOL=ON \
 	-DGPL3:BOOL=ON \
 	-DMOD_OPENCV:BOOL=ON \
+	-DMOD_PLACEBO:BOOL=ON \
 	-DSWIG_LUA:BOOL=ON \
 	-DSWIG_PYTHON:BOOL=ON \
 	-DSWIG_RUBY:BOOL=ON \
